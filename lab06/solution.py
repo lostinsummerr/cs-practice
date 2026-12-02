@@ -6,7 +6,7 @@ def count_by_extension(paths: list[str]) -> dict[str, int]:
         if "." not in filename:
             ext = ""
         elif filename.startswith(".") and "." not in filename[1:]:
-            ext = ""  # скрытый файл без расширения типа .gitignore
+            ext = ""  
         else:
             ext = filename.rsplit(".", 1)[1].lower()
         
