@@ -81,7 +81,7 @@ def numpy_analysis(data):
 
 
 def main():
-    # Загрузка данных
+    # Загрузка данных - ВАЖНО: путь ../data/tours.csv
     data = load_csv('../data/tours.csv')
     
     # Расчёты
@@ -103,7 +103,7 @@ def main():
     # NumPy анализ
     numpy_analysis(data)
     
-    # Запись в файл
+    # Запись в файл - ВАЖНО: путь ../results/answers.txt
     with open('../results/answers.txt', 'w', encoding='utf-8') as f:
         f.write(f"Строк в файле: {total_rows}\n")
         f.write(f"Общая стоимость туров: {total_price:,.0f} руб.\n")
