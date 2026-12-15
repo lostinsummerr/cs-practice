@@ -77,7 +77,7 @@ def plot_price_vs_nights(data):
 
 
 def main():
-    data = load_csv('data/tours.csv')
+    data = load_csv('../data/tours.csv')
     
     plot_monthly_trend(data)
     plot_by_destination(data)
