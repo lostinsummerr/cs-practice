@@ -1,4 +1,6 @@
+import numpy as np
 from load_data import load_csv, get_month_name, get_month_number
+from datetime import datetime
 
 
 def count_rows(data):
@@ -52,14 +54,35 @@ def compare_destinations(data, dest1, dest2):
 
 
 def calculate_price_per_night(data):
-    """Считает среднюю цену за ночь."""
+    """Считает среднюю цену за ночь (наш собственный расчёт)."""
     prices_per_night = [tour['price'] / tour['nights'] for tour in data]
     return sum(prices_per_night) / len(prices_per_night)
 
 
+def numpy_analysis(data):
+    """Анализ данных с использованием NumPy."""
+    # Массив цен
+    prices = np.array([tour['price'] for tour in data])
+    print("\n=== NumPy анализ ===")
+    print(f"Форма массива цен: {prices.shape}")
+    print(f"Средняя цена: {prices.mean():,.0f} руб.")
+    print(f"Максимальная цена: {prices.max():,.0f} руб.")
+    
+    # Значения выше среднего
+    above_average = prices[prices > prices.mean()]
+    print(f"Количество туров выше средней цены: {len(above_average)}")
+    
+    # Таблица: цена и количество ночей
+    table = np.array([[tour['price'], tour['nights']] for tour in data])
+    print(f"\nФорма таблицы (цена, ночи): {table.shape}")
+    print(f"Первые 3 строки:\n{table[:3, :2]}")
+    
+    return prices, table
+
+
 def main():
     # Загрузка данных
-    data = load_csv('data/tours.csv')
+    data = load_csv('../data/tours.csv')
     
     # Расчёты
     total_rows = count_rows(data)
@@ -77,8 +100,11 @@ def main():
     print(f"Средняя цена тура в Турции: {avg_turkey:,.0f} руб.")
     print(f"Средняя цена за ночь: {avg_price_per_night:,.0f} руб.")
     
+    # NumPy анализ
+    numpy_analysis(data)
+    
     # Запись в файл
-    with open('results/answers.txt', 'w', encoding='utf-8') as f:
+    with open('../results/answers.txt', 'w', encoding='utf-8') as f:
         f.write(f"Строк в файле: {total_rows}\n")
         f.write(f"Общая стоимость туров: {total_price:,.0f} руб.\n")
         f.write(f"Самое популярное направление: {most_popular_dest} ({dest_total:,.0f} руб.)\n")
