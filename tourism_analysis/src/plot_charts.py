@@ -4,7 +4,7 @@ from datetime import datetime
 
 
 def plot_monthly_trend(data):
-    """Линейный график: стоимость туров по месяцам."""
+    #Линейный график: стоимость туров по месяцам.
     monthly_totals = {}
     for tour in data:
         month_name = get_month_name(tour['date'])
@@ -32,7 +32,7 @@ def plot_monthly_trend(data):
 
 
 def plot_by_destination(data):
-    """Столбчатая диаграмма: стоимость по направлениям."""
+    #Столбчатая диаграмма: стоимость по направлениям.
     destination_totals = {}
     for tour in data:
         dest = tour['destination']
@@ -54,7 +54,7 @@ def plot_by_destination(data):
 
 
 def plot_price_distribution(data):
-    """Гистограмма: распределение цен."""
+    #Гистограмма: распределение цен.
     prices = [tour['price'] for tour in data]
     
     fig, ax = plt.subplots(figsize=(10, 6))
@@ -69,7 +69,7 @@ def plot_price_distribution(data):
 
 
 def plot_price_vs_nights(data):
-    """Scatter plot: цена vs количество ночей."""
+    #Scatter plot: цена vs количество ночей.
     prices = [tour['price'] for tour in data]
     nights = [tour['nights'] for tour in data]
     
