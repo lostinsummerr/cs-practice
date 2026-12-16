@@ -3,7 +3,7 @@ from datetime import datetime
 
 
 def numpy_analysis(data):
-    """Анализ данных с использованием NumPy."""
+    #Анализ данных с использованием NumPy.
     # Массив цен
     prices = np.array([tour['price'] for tour in data])
     print("\n=== NumPy анализ ===")
