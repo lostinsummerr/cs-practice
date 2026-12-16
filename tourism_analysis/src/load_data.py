@@ -3,7 +3,7 @@ from datetime import datetime
 
 
 def load_csv(filepath):
-    """Читает CSV-файл и возвращает список словарей."""
+    #Читает CSV-файл и возвращает список словарей.
     data = []
     with open(filepath, 'r', encoding='utf-8') as f:
         reader = csv.DictReader(f)
@@ -19,7 +19,7 @@ def load_csv(filepath):
 
 
 def get_month_name(date):
-    """Возвращает название месяца на русском."""
+    #Возвращает название месяца на русском.
     months = [
         'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
         'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
