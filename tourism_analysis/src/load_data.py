@@ -28,5 +28,5 @@ def get_month_name(date):
 
 
 def get_month_number(date):
-    """Возвращает номер месяца."""
+    #Возвращает номер месяца.
     return date.month
