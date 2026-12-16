@@ -4,17 +4,17 @@ from datetime import datetime
 
 
 def count_rows(data):
-    """Считает количество строк."""
+    #Считает количество строк.
     return len(data)
 
 
 def calculate_total_price(data):
-    """Считает общую сумму всех туров."""
+    #Считает общую сумму всех туров.
     return sum(tour['price'] for tour in data)
 
 
 def find_most_popular_destination(data):
-    """Находит направление с самой большой суммой продаж."""
+    #Находит направление с самой большой суммой продаж.
     destination_totals = {}
     for tour in data:
         dest = tour['destination']
@@ -25,7 +25,7 @@ def find_most_popular_destination(data):
 
 
 def calculate_monthly_totals(data):
-    """Считает сумму продаж по месяцам."""
+    #Считает сумму продаж по месяцам.
     monthly_totals = {}
     for tour in data:
         month = get_month_number(tour['date'])
@@ -43,7 +43,7 @@ def calculate_monthly_totals(data):
 
 
 def compare_destinations(data, dest1, dest2):
-    """Сравнивает два направления по средней цене."""
+    #Сравнивает два направления по средней цене.
     prices1 = [tour['price'] for tour in data if tour['destination'] == dest1]
     prices2 = [tour['price'] for tour in data if tour['destination'] == dest2]
     
@@ -54,7 +54,7 @@ def compare_destinations(data, dest1, dest2):
 
 
 def calculate_price_per_night(data):
-    """Считает среднюю цену за ночь (наш собственный расчёт)."""
+    #Считает среднюю цену за ночь (наш собственный расчёт).
     prices_per_night = [tour['price'] / tour['nights'] for tour in data]
     return sum(prices_per_night) / len(prices_per_night)
 
